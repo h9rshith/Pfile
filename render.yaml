@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: pfile
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PFILE_DATA_DIR
+        value: /data
+      - key: PFILE_SERVE_FRONTEND
+        value: "1"
+      - key: PFILE_MAX_CONCURRENT_JOBS
+        value: "1"
+      - key: PFILE_MAX_FILE_SIZE_MB
+        value: "100"
+      - key: PFILE_JOB_TTL_SECONDS
+        value: "3600"
+      - key: PFILE_UPLOAD_TTL_SECONDS
+        value: "7200"
+      - key: PFILE_RATE_LIMIT_API
+        value: "240"
+      - key: PFILE_RATE_LIMIT_UPLOAD
+        value: "60"
+      - key: PFILE_RATE_LIMIT_JOBS
+        value: "30"
+      - key: PFILE_CORS_ORIGINS
+        value: ""
+      - key: PFILE_TRUST_PROXY
+        value: "1"

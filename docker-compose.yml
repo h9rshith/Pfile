@@ -1,0 +1,39 @@
+services:
+  pfile:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pfile:latest
+    container_name: pfile
+    ports:
+      - "8000:8000"
+    environment:
+      PFILE_DATA_DIR: /data
+      PFILE_SERVE_FRONTEND: "1"
+      PFILE_MAX_CONCURRENT_JOBS: "2"
+      PFILE_MAX_FILE_SIZE_MB: "100"
+      PFILE_JOB_TTL_SECONDS: "3600"
+      PFILE_UPLOAD_TTL_SECONDS: "7200"
+      PFILE_RATE_LIMIT_API: "240"
+      PFILE_RATE_LIMIT_UPLOAD: "60"
+      PFILE_RATE_LIMIT_JOBS: "30"
+      # Same-origin deployment: no CORS origins are needed.
+      PFILE_CORS_ORIGINS: ""
+    volumes:
+      - pfile-data:/data
+    # Chromium and LibreOffice use shared memory for rendering.
+    shm_size: "1gb"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status == 200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  pfile-data:
